@@ -202,9 +202,10 @@ def room():
     # crooked picture frame, top right: the second casualty
     frame = [(742, 118), (936, 158), (908, 318), (714, 278)]
     outlined_poly(frame, (250, 244, 224), 16)
-    capsule(762, 232, 872, 196, 26, TEAL)             # fish silhouette
-    poly([(858, 198), (898, 168), (894, 232)], TEAL)
-    disc(792, 222, 6, WHITE)
+    ellipse(806, 216, 62, 30, TEAL, rot=-0.18)        # fish silhouette
+    poly([(858, 204), (900, 172), (898, 238)], TEAL)
+    disc(776, 208, 6, WHITE)
+    curve([(800, 192), (788, 216), (800, 240)], 4, TEAL_D)
     # rug the cat sits on like a throne
     outlined_ellipse(498, 852, 438, 128, TEAL, 6)
     ellipse(498, 852, 388, 100, TEAL_D)
@@ -212,55 +213,56 @@ def room():
 
 
 def mess():
-    # soil fan bursting from the pot mouth
-    blob(842, 806, 168, 62, SOIL, [0.10, -0.14, 0.06, -0.08, 0.16, -0.10])
-    blob(820, 792, 118, 44, SOIL_D, [-0.08, 0.12, -0.16, 0.05, -0.04, 0.10])
-    for x, y, r in [(712, 838, 13), (766, 862, 10), (902, 852, 12),
-                    (958, 812, 9), (668, 812, 8), (846, 882, 9)]:
+    # soil fan bursting from the pot mouth, soft-edged
+    blob(856, 818, 150, 52, SOIL, [0.04, -0.05, 0.03, -0.03, 0.05, -0.04])
+    blob(836, 806, 104, 38, SOIL_D, [-0.03, 0.04, -0.05, 0.02, -0.02, 0.03])
+    for x, y, r in [(726, 852, 12), (786, 872, 9), (916, 856, 11),
+                    (962, 820, 8), (846, 884, 8)]:
         disc(x, y, r, SOIL_D)
-    # the plant, sprawled; one flower still stands in the wreckage
-    curve([(800, 770), (880, 700), (950, 706), (972, 760)], 7, LEAF_D)
-    curve([(796, 776), (856, 724), (910, 742)], 6, LEAF_D)
-    leaf(884, 706, 74, -0.5, LEAF)
-    leaf(936, 716, 68, 0.35, LEAF)
-    leaf(962, 762, 58, 1.15, LEAF_D)
-    leaf(866, 742, 56, 2.6, LEAF)
-    capsule(742, 806, 738, 716, 6, LEAF_D)
+    # the plant, sprawled out of the pot; one flower still stands
+    curve([(818, 756), (888, 676), (952, 682), (974, 742)], 7, LEAF_D)
+    curve([(812, 766), (868, 706), (922, 728)], 6, LEAF_D)
+    leaf(892, 684, 82, -0.55, LEAF)
+    leaf(944, 694, 74, 0.30, LEAF)
+    leaf(966, 748, 62, 1.20, LEAF_D)
+    leaf(874, 724, 60, 2.65, LEAF)
+    capsule(908, 848, 900, 748, 6, LEAF_D)
+    leaf(904, 800, 52, 2.90, LEAF)
     for a in range(6):
         ang = a * math.pi / 3
-        ellipse(738 + 24 * math.cos(ang), 692 + 24 * math.sin(ang),
-                20, 13, (238, 110, 140), ang)
-    disc(738, 692, 15, GOLD)
-    # overturned terracotta pot, mouth toward the viewer-right
-    outlined_poly([(636, 700), (742, 664), (806, 806), (690, 852)], TERRA, 7)
-    outlined_ellipse(774, 734, 66, 92, TERRA_D, 7, rot=0.42)
-    ellipse(774, 734, 46, 70, SOIL_D, rot=0.42)
-    capsule(656, 716, 706, 840, 9, TERRA_D)
-    # tipped coffee cup and its spreading puddle
-    blob(706, 922, 196, 46, COFFEE, [0.08, -0.12, 0.14, -0.06, 0.04, -0.14])
-    blob(742, 914, 118, 30, (122, 74, 44), [-0.10, 0.06, -0.04, 0.12])
-    curve([(806, 872), (862, 856), (876, 896), (838, 922)], 11, INK)
-    curve([(806, 872), (862, 856), (876, 896), (838, 922)], 6, WHITE)
-    outlined_poly([(716, 846), (816, 830), (842, 916), (742, 938)], WHITE, 7)
-    outlined_ellipse(734, 892, 34, 50, (240, 226, 205), 6, rot=0.30)
-    ellipse(734, 892, 22, 36, COFFEE, rot=0.30)
-    capsule(742, 858, 826, 844, 8, RED)               # cup stripe
-    for x in (640, 716):                              # steam off the puddle
-        curve([(x, 884), (x - 18, 846), (x + 16, 812), (x - 6, 776)],
-              6, (255, 255, 255))
+        ellipse(898 + 26 * math.cos(ang), 720 + 26 * math.sin(ang),
+                22, 14, (238, 110, 140), ang)
+    disc(898, 720, 16, GOLD)
+    # overturned terracotta pot on its side, mouth to the right
+    outlined_poly([(622, 690), (764, 656), (822, 796), (676, 842)], TERRA, 7)
+    capsule(646, 700, 700, 832, 10, TERRA_D)          # pot base band
+    capsule(676, 686, 726, 824, 6, TERRA_D)
+    outlined_ellipse(792, 726, 52, 76, TERRA_D, 7, rot=0.40)
+    ellipse(792, 726, 34, 56, SOIL_D, rot=0.40)
+    # tipped coffee cup, big in the foreground, puddle reaching the cat
+    blob(664, 934, 210, 42, COFFEE, [0.03, -0.04, 0.05, -0.02, 0.02, -0.05])
+    blob(700, 926, 126, 27, (122, 74, 44), [-0.04, 0.03, -0.02, 0.04])
+    curve([(788, 876), (852, 858), (868, 904), (824, 934)], 12, INK)
+    curve([(788, 876), (852, 858), (868, 904), (824, 934)], 7, WHITE)
+    outlined_poly([(682, 842), (798, 824), (828, 924), (712, 948)], WHITE, 7)
+    outlined_ellipse(700, 896, 38, 56, (240, 226, 205), 6, rot=0.28)
+    ellipse(700, 896, 25, 41, COFFEE, rot=0.28)
+    capsule(712, 856, 808, 840, 9, RED)               # cup stripe
+    for x in (560, 624):                              # steam off the puddle
+        curve([(x, 906), (x - 14, 872), (x + 12, 842), (x - 4, 812)],
+              4, (238, 242, 246))
     # evidence: paw prints from the wreckage straight to the suspect
-    paw_print(650, 782, 1.0, -0.7, SOIL_D)
-    paw_print(592, 826, 1.0, -0.4, SOIL_D)
-    paw_print(624, 892, 0.95, -1.1, COFFEE)
-    paw_print(548, 886, 0.95, -0.8, COFFEE)
+    paw_print(618, 776, 1.05, -0.7, SOIL_D)
+    paw_print(452, 956, 1.0, -1.15, SOIL_D)
+    paw_print(336, 972, 1.0, -0.75, SOIL_D)
 
 
 def cat():
-    # tail curled around the front, striped, tip pointing at the mess
-    curve([(560, 806), (676, 856), (648, 938), (512, 952)], 34, INK)
-    curve([(560, 806), (676, 856), (648, 938), (512, 952)], 27, ORANGE)
-    for x, y in [(626, 852), (652, 898), (596, 938)]:
-        capsule(x - 16, y - 20, x + 14, y + 18, 9, ORANGE_D)
+    # tail curled around the clean side, striped, tip tucked by the paw
+    curve([(238, 790), (128, 846), (150, 936), (300, 956)], 32, INK)
+    curve([(238, 790), (128, 846), (150, 936), (300, 956)], 25, ORANGE)
+    for x, y in [(150, 862), (168, 916), (228, 946)]:
+        capsule(x - 18, y - 14, x + 16, y + 16, 8, ORANGE_D)
     # seated body, chest out
     outlined_ellipse(392, 706, 206, 196, ORANGE, 7)
     ellipse(392, 736, 118, 142, CREAM)
@@ -354,6 +356,19 @@ def write_png(path, pixels):
     return len(png)
 
 
+def audit_scene(path):
+    """Gate self-check: whole PNG, 1024x1024, under the 1 MiB cap."""
+    with open(path, "rb") as fh:
+        head = fh.read(24)
+    assert head[:8] == b"\x89PNG\r\n\x1a\n", "not a PNG"
+    width, height = struct.unpack(">II", head[16:24])
+    size = os.path.getsize(path)
+    assert (width, height) == (1024, 1024), (width, height)
+    assert size <= 1024 * 1024, size
+    print(f"audit ok: {width}x{height}, {size} bytes, wordless by design")
+    return True
+
+
 def main():
     room()
     mess()
@@ -363,6 +378,7 @@ def main():
     path = os.path.join(out_dir, "entry.png")
     size = write_png(path, downsample())
     print(f"wrote {path} ({size} bytes, 1024x1024)")
+    audit_scene(path)
 
 
 if __name__ == "__main__":
